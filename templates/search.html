@@ -1,0 +1,143 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Search Vehicle{% endblock %}
+
+{% block page_heading %}Search Data{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid category-page">
+
+    <div class="category-panel">
+
+        <div class="panel-heading">
+            <i class="fas fa-search"></i>
+            Search Data
+        </div>
+
+        <div class="panel-body">
+
+            <!-- Search Form -->
+            <form method="get" class="mb-4">
+
+                <div class="row justify-content-center">
+
+                    <div class="col-md-6">
+
+                        <div class="input-group">
+
+                            <input type="text"
+                                   name="vehicle_no"
+                                   class="form-control"
+                                   placeholder="Enter Vehicle Number"
+                                   value="{{ vehicle_number }}"
+                                   required>
+
+                            <div class="input-group-append">
+
+                                <button type="submit"
+                                        class="btn btn-primary">
+                                    <i class="fas fa-search"></i>
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+            <!-- Search Results -->
+            {% if vehicle_number %}
+
+                <div class="table-responsive">
+
+                    <table class="table table-bordered table-striped">
+
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Vehicle Number</th>
+                                <th>Type</th>
+                                <th>Area</th>
+                                <th>Charge</th>
+                                <th>Arrival Time</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for vehicle in vehicles %}
+
+                                <tr>
+
+                                    <td>{{ forloop.counter }}</td>
+
+                                    <td>{{ vehicle.vehicle_no }}</td>
+
+                                    <td>
+                                        {{ vehicle.category.vehicle_type }}
+                                    </td>
+
+                                    <td>
+                                        {{ vehicle.category.parking_area_no }}
+                                    </td>
+
+                                    <td>
+                                        ₹ {{ vehicle.parking_charge }}
+                                    </td>
+
+                                    <td>
+                                        {{ vehicle.arrival_time|date:"Y-m-d H:i:s" }}
+                                    </td>
+
+                                    <td>
+
+                                        {% if vehicle.status == 'Parked' %}
+
+                                            <span class="badge badge-primary">
+                                                Parked
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="badge badge-success">
+                                                Leaved
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+                                </tr>
+
+                            {% empty %}
+
+                                <tr>
+                                    <td colspan="7" class="text-center">
+                                        No vehicle records found.
+                                    </td>
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,259 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Manage Vehicles{% endblock %}
+
+{% block page_heading %}Manage Vehicles{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid category-page">
+
+    <!-- Messages -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="category-panel">
+
+        <div class="panel-heading">
+            <i class="fas fa-car"></i>
+            Manage Vehicles
+            <small class="text-muted">
+                (Only the records of the last 30 days are available here)
+            </small>
+        </div>
+
+        <div class="panel-body">
+
+            <!-- Table Controls -->
+            <div class="row mb-3">
+
+                <div class="col-md-6">
+                    <label>
+                        Show
+                        <select id="entriesSelect"
+                                class="form-control d-inline-block"
+                                style="width: auto;">
+
+                            <option value="5">5</option>
+                            <option value="10" selected>10</option>
+                            <option value="25">25</option>
+                            <option value="50">50</option>
+
+                        </select>
+                        entries
+                    </label>
+                </div>
+
+                <div class="col-md-6 text-md-right">
+                    <label>
+                        Search:
+                        <input type="text"
+                               id="vehicleSearch"
+                               class="form-control d-inline-block"
+                               style="width: 180px;">
+                    </label>
+                </div>
+
+            </div>
+
+            <!-- Vehicle Table -->
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-striped"
+                       id="vehicleTable">
+
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Vehicle Number</th>
+                            <th>Type</th>
+                            <th>Area No.</th>
+                            <th>Charge</th>
+                            <th>Receipt No.</th>
+                            <th>Arrival Time</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for vehicle in vehicles %}
+
+                            <tr>
+
+                                <td>{{ vehicle.id }}</td>
+
+                                <td>{{ vehicle.vehicle_no }}</td>
+
+                                <td>{{ vehicle.category.vehicle_type }}</td>
+
+                                <td>{{ vehicle.category.parking_area_no }}</td>
+
+                                <td>
+                                    ₹ {{ vehicle.parking_charge }}
+                                </td>
+
+                                <td>{{ vehicle.receipt_no }}</td>
+
+                                <td>
+                                    {{ vehicle.arrival_time|date:"Y-m-d H:i:s" }}
+                                </td>
+
+                                <td>
+
+                                    {% if vehicle.status == 'Parked' %}
+
+                                        <span class="badge badge-primary">
+                                            Parked
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="badge badge-success">
+                                            Leaved
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                                <td>
+
+                                    {% if vehicle.status == 'Parked' %}
+
+                                        <form method="post"
+                                              action="{% url 'mark_vehicle_departed' vehicle.id %}">
+
+                                            {% csrf_token %}
+
+                                            <button type="submit"
+                                                    class="btn btn-primary btn-sm">
+
+                                                Done
+
+                                            </button>
+
+                                        </form>
+
+                                    {% else %}
+
+                                        <button type="button"
+                                                class="btn btn-secondary btn-sm"
+                                                disabled>
+
+                                            Done
+
+                                        </button>
+
+                                    {% endif %}
+
+                                </td>
+
+                            </tr>
+
+                        {% empty %}
+
+                            <tr>
+                                <td colspan="9" class="text-center">
+                                    No vehicle records found.
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div id="tableInfo" class="text-muted small"></div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+
+<script>
+
+    const searchInput = document.getElementById('vehicleSearch');
+
+    const entriesSelect = document.getElementById('entriesSelect');
+
+    const table = document.getElementById('vehicleTable');
+
+    const tableBody = table.querySelector('tbody');
+
+    const tableRows = Array.from(tableBody.querySelectorAll('tr'));
+
+    const tableInfo = document.getElementById('tableInfo');
+
+
+    function filterVehicles() {
+
+        const searchText = searchInput.value.toLowerCase();
+
+        const entriesLimit = parseInt(entriesSelect.value);
+
+        let visibleCount = 0;
+
+        let totalMatching = 0;
+
+        tableRows.forEach(function(row) {
+
+            const rowText = row.innerText.toLowerCase();
+
+            const matches = rowText.includes(searchText);
+
+            if (matches) {
+
+                totalMatching++;
+
+                if (visibleCount < entriesLimit) {
+
+                    row.style.display = '';
+
+                    visibleCount++;
+
+                } else {
+
+                    row.style.display = 'none';
+
+                }
+
+            } else {
+
+                row.style.display = 'none';
+
+            }
+
+        });
+
+        tableInfo.innerText =
+            'Showing ' + visibleCount +
+            ' of ' + totalMatching + ' matching entries';
+
+    }
+
+
+    searchInput.addEventListener('input', filterVehicles);
+
+    entriesSelect.addEventListener('change', filterVehicles);
+
+    filterVehicles();
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,91 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Reports{% endblock %}
+
+{% block page_heading %}Statistical Reports{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid category-page">
+
+    <div class="category-panel">
+
+        <div class="panel-heading">
+            <i class="fas fa-chart-bar"></i>
+            Vehicle Report - Last 10 Days
+        </div>
+
+        <div class="panel-body">
+
+            <p>
+                Report Period:
+                <strong>{{ start_date|date:"d-m-Y" }}</strong>
+                to
+                <strong>{{ today|date:"d-m-Y" }}</strong>
+            </p>
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-striped">
+
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Date</th>
+                            <th>Total Vehicles</th>
+                            <th>Parked Vehicles</th>
+                            <th>Departed Vehicles</th>
+                            <th>Total Earning</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for report in reports_list %}
+
+                            <tr>
+
+                                <td>{{ forloop.counter }}</td>
+
+                                <td>
+                                    {{ report.date|date:"d-m-Y" }}
+                                </td>
+
+                                <td>
+                                    {{ report.total_vehicles }}
+                                </td>
+
+                                <td>
+                                    <span class="badge badge-primary">
+                                        {{ report.parked_vehicles }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="badge badge-success">
+                                        {{ report.departed_vehicles }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    ₹ {{ report.total_earning|floatformat:2 }}
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

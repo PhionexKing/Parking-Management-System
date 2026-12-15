@@ -1,0 +1,280 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Vehicle Entry{% endblock %}
+
+{% block page_heading %}Vehicle Entry{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid category-page">
+
+    <!-- Messages -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="row">
+
+        <!-- Add Vehicle Form -->
+        <div class="col-md-8">
+
+            <div class="category-panel">
+
+                <div class="panel-heading">
+                    <i class="fas fa-plus-square"></i>
+                    Add Vehicle
+                </div>
+
+                <div class="panel-body">
+
+                    <form method="post">
+                        {% csrf_token %}
+
+                        {% if form.errors %}
+                            <div class="alert alert-danger">
+                                Please correct the errors below.
+                                {{ form.errors }}
+                            </div>
+                        {% endif %}
+
+                        <div class="form-row">
+
+                            <div class="form-group col-md-6">
+                                <label>Vehicle Number</label>
+                                {{ form.vehicle_no }}
+                            </div>
+
+                            <div class="form-group col-md-6">
+                                <label>Vehicle Type</label>
+
+                                <select name="category"
+                                        id="id_category"
+                                        class="form-control"
+                                        required>
+
+                                    <option value="">
+                                        Select Vehicle Type
+                                    </option>
+
+                                    {% for item in category_limits %}
+                                        <option
+                                            value="{{ item.category.id }}"
+                                            data-area="{{ item.category.parking_area_no }}"
+                                            data-charge="{{ item.category.parking_charge }}"
+                                            data-remaining="{{ item.remaining }}"
+                                            {% if form.category.value|stringformat:"s" == item.category.id|stringformat:"s" %}selected{% endif %}>
+
+                                            {{ item.category.vehicle_type }}
+
+                                        </option>
+                                    {% endfor %}
+
+                                </select>
+
+                            </div>
+
+                            <div class="form-group col-md-6">
+                                <label>Parking Area Number</label>
+
+                                <input type="text"
+                                       id="parking_area"
+                                       class="form-control"
+                                       placeholder="Parking Area Number"
+                                       readonly>
+                            </div>
+
+                            <div class="form-group col-md-6">
+                                <label>Parking Charge</label>
+
+                                <input type="text"
+                                       id="parking_charge"
+                                       class="form-control"
+                                       placeholder="Parking Charge"
+                                       readonly>
+                            </div>
+
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-primary btn-block">
+                            Add Vehicle
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Vehicle Limitations -->
+        <div class="col-md-4">
+
+            <div class="category-panel">
+
+                <div class="panel-heading">
+                    <i class="fas fa-info-circle"></i>
+                    Vehicle Limitations
+                </div>
+
+                <div class="panel-body">
+
+                    <ul class="category-details-list">
+
+                        {% for item in category_limits %}
+
+                            <li>
+                                <span>
+                                    {{ item.category.vehicle_type }} Limit:
+                                </span>
+
+                                <span>
+                                    <span class="badge badge-success">
+                                        {{ item.parked_count }}
+                                    </span>
+
+                                    out of {{ item.category.vehicle_limit }}
+                                </span>
+                            </li>
+
+                        {% empty %}
+
+                            <li>
+                                No active vehicle categories available.
+                            </li>
+
+                        {% endfor %}
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Current Vehicles -->
+    <div class="category-panel manage-category-panel">
+
+        <div class="panel-heading">
+            <i class="fas fa-car"></i>
+            Current Vehicles
+        </div>
+
+        <div class="panel-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-striped">
+
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Vehicle Number</th>
+                            <th>Area Number</th>
+                            <th>Arrival Time</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for vehicle in current_vehicles %}
+
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+
+                                <td>{{ vehicle.vehicle_no }}</td>
+
+                                <td>
+                                    {{ vehicle.category.parking_area_no }}
+                                </td>
+
+                                <td>
+                                    {{ vehicle.arrival_time|date:"Y-m-d H:i:s" }}
+                                </td>
+
+                                <td>
+                                    <span class="badge badge-primary">
+                                        Parked
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="badge badge-secondary">
+                                        Receipt: {{ vehicle.receipt_no }}
+                                    </span>
+                                </td>
+                            </tr>
+
+                        {% empty %}
+
+                            <tr>
+                                <td colspan="6" class="text-center">
+                                    No vehicles currently parked.
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+
+<script>
+    function updateCategoryDetails() {
+
+        const categorySelect = document.getElementById('id_category');
+
+        const areaInput = document.getElementById('parking_area');
+
+        const chargeInput = document.getElementById('parking_charge');
+
+        const selectedOption =
+            categorySelect.options[categorySelect.selectedIndex];
+
+        if (selectedOption && selectedOption.value) {
+
+            areaInput.value = selectedOption.dataset.area;
+
+            chargeInput.value = '₹ ' + selectedOption.dataset.charge;
+
+        } else {
+
+            areaInput.value = '';
+
+            chargeInput.value = '';
+
+        }
+    }
+
+    document.getElementById('id_category').addEventListener(
+        'change',
+        updateCategoryDetails
+    );
+
+    updateCategoryDetails();
+</script>
+
+{% endblock %}

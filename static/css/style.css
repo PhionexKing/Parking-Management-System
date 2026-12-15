@@ -1,0 +1,673 @@
+
+/* =================================
+   GENERAL SETTINGS
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f5f6f8;
+    color: #333;
+    font-size: 13px;
+}
+
+/* =================================
+   TOP NAVIGATION
+================================= */
+
+.top-navbar {
+    height: 42px;
+    background-color: #343a40;
+    padding: 0 15px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.top-navbar .navbar-brand {
+    font-size: 13px;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.top-navbar .navbar-brand i {
+    font-size: 14px;
+}
+
+.top-navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.welcome-text {
+    color: #e1e1e1;
+    font-size: 11px;
+}
+
+.logout-btn {
+    font-size: 10px;
+    padding: 4px 8px;
+}
+
+/* =================================
+   MAIN LAYOUT
+================================= */
+
+.main-wrapper {
+    display: flex;
+    min-height: calc(100vh - 42px);
+}
+
+/* =================================
+   SIDEBAR
+================================= */
+
+.sidebar {
+    width: 185px;
+    min-width: 185px;
+    background-color: #343a40;
+    min-height: calc(100vh - 42px);
+}
+
+.sidebar-menu {
+    list-style: none;
+    padding: 8px 0;
+    margin: 0;
+}
+
+.sidebar-menu li {
+    width: 100%;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 12px;
+    color: #e1e1e1;
+    text-decoration: none;
+    font-size: 11px;
+    min-height: 32px;
+}
+
+.sidebar-link i {
+    width: 12px;
+    text-align: center;
+    font-size: 10px;
+}
+
+.sidebar-link:hover {
+    background-color: #454d55;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.sidebar-link.active {
+    background-color: #007bff;
+    color: #ffffff;
+}
+
+.sidebar-menu form {
+    margin: 0;
+}
+
+.sidebar-menu form button.sidebar-link {
+    width: 100%;
+    border: none;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+/* =================================
+   CONTENT AREA
+================================= */
+
+.content-wrapper {
+    flex: 1;
+    min-width: 0;
+    background-color: #f5f6f8;
+    padding: 15px;
+}
+
+.page-heading {
+    margin-bottom: 12px;
+}
+
+.page-heading h4 {
+    font-size: 23px;
+    font-weight: 400;
+    margin: 0;
+    color: #333;
+}
+
+/* =================================
+   COMMON PANELS
+================================= */
+
+.content-panel {
+    background-color: #ffffff;
+    border: 1px solid #dddddd;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.panel-heading {
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px;
+    margin-bottom: 0;
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #dddddd;
+    color: #555555;
+}
+
+.panel-heading i {
+    margin-right: 5px;
+}
+
+.panel-body {
+    padding: 12px;
+}
+
+/* =================================
+   FORMS
+================================= */
+
+.form-group {
+    margin-bottom: 12px;
+}
+
+.form-group label {
+    font-size: 11px;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.form-control {
+    font-size: 12px;
+    height: 32px;
+    border-radius: 2px;
+}
+
+textarea.form-control {
+    height: auto;
+}
+
+/* =================================
+   BUTTONS
+================================= */
+
+.btn {
+    font-size: 11px;
+    border-radius: 2px;
+}
+
+.btn-primary {
+    background-color: #007bff;
+    border-color: #007bff;
+}
+
+.btn-primary:hover {
+    background-color: #0069d9;
+    border-color: #0062cc;
+}
+
+/* =================================
+   TABLES
+================================= */
+
+.table {
+    background-color: #ffffff;
+    font-size: 11px;
+    margin-bottom: 0;
+}
+
+.table thead th {
+    background-color: #f4f4f4;
+    font-weight: 600;
+    border-bottom: 1px solid #dddddd;
+    white-space: nowrap;
+}
+
+.table td,
+.table th {
+    padding: 7px;
+    vertical-align: middle;
+}
+
+/* =================================
+   STATUS LABELS
+================================= */
+
+.status-label {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 10px;
+    color: #ffffff;
+    font-size: 10px;
+}
+
+.status-active {
+    background-color: #28a745;
+}
+
+.status-inactive {
+    background-color: #dc3545;
+}
+
+.status-parked {
+    background-color: #007bff;
+}
+
+.status-departed {
+    background-color: #28a745;
+}
+
+/* =================================
+   DASHBOARD SUMMARY CARDS
+================================= */
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 5px;
+}
+
+.dashboard-card {
+    min-height: 82px;
+    position: relative;
+    padding: 10px 12px;
+    color: #ffffff;
+    overflow: hidden;
+}
+
+.card-number {
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.3;
+    margin-bottom: 5px;
+}
+
+.card-label {
+    font-size: 10px;
+    font-weight: 400;
+}
+
+.card-icon {
+    position: absolute;
+    right: 17px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 28px;
+    opacity: 0.95;
+}
+
+/* Dashboard Card Colors */
+
+.card-parked {
+    background-color: #17a2b8;
+}
+
+.card-departed {
+    background-color: #343a40;
+}
+
+.card-category {
+    background-color: #dc3545;
+}
+
+.card-earning {
+    background-color: #ffc107;
+}
+
+.card-records {
+    background-color: #6c757d;
+}
+
+.card-slots {
+    background-color: #007bff;
+}
+
+/* =================================
+   CATEGORY MANAGEMENT
+================================= */
+
+.category-page {
+    padding: 5px;
+}
+
+.category-panel {
+    background-color: #ffffff;
+    border: 1px solid #dddddd;
+    margin-bottom: 12px;
+}
+
+.category-panel .panel-heading {
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #dddddd;
+    padding: 10px;
+    font-size: 12px;
+    color: #555555;
+}
+
+.category-panel .panel-body {
+    padding: 12px;
+}
+
+.category-panel label {
+    font-size: 11px;
+    color: #777777;
+    margin-bottom: 3px;
+}
+
+.category-panel .form-control {
+    height: 30px;
+    font-size: 12px;
+    border-radius: 2px;
+}
+
+.category-panel .btn {
+    font-size: 12px;
+    border-radius: 2px;
+}
+
+.category-details-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.category-details-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px;
+    border-bottom: 1px solid #eeeeee;
+    font-size: 11px;
+}
+
+.manage-category-panel {
+    margin-top: 3px;
+}
+
+.manage-category-panel table {
+    font-size: 11px;
+    text-align: center;
+}
+
+.manage-category-panel th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+}
+
+.manage-category-panel td,
+.manage-category-panel th {
+    vertical-align: middle;
+    padding: 7px;
+}
+
+.manage-category-panel .btn {
+    font-size: 10px;
+    padding: 4px 7px;
+    margin: 1px;
+}
+
+.manage-category-panel .btn i {
+    font-size: 11px;
+}
+
+.manage-category-panel td:last-child {
+    white-space: nowrap;
+}
+
+/* =================================
+   ACCOUNT SETTINGS
+================================= */
+
+.account-page {
+    padding: 0 15px;
+}
+
+.account-panel {
+    width: 100%;
+    background-color: #ffffff;
+    border: 1px solid #dddddd;
+    margin-bottom: 15px;
+}
+
+.account-panel-heading {
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #dddddd;
+    padding: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #555555;
+    min-height: 39px;
+}
+
+.account-panel-heading i {
+    margin-right: 5px;
+}
+
+.account-panel-body {
+    padding: 20px 12px 12px;
+}
+
+/* Password form layout */
+
+.account-form-group {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 12px;
+    min-height: 27px;
+}
+
+.account-form-group label {
+    width: 125px;
+    min-width: 125px;
+    margin: 0;
+    padding-top: 6px;
+    color: #666666;
+    font-size: 11px;
+    font-weight: normal;
+}
+
+.account-form-group input[type="password"] {
+    width: 172px;
+    height: 24px;
+    padding: 3px 6px;
+    border: 1px solid #999999;
+    border-radius: 2px;
+    background-color: #ffffff;
+    font-size: 12px;
+}
+
+.account-form-group input[type="password"]:focus {
+    outline: none;
+    border-color: #80bdff;
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.15);
+}
+
+/* Password instructions */
+
+.password-help {
+    width: 100%;
+    margin-top: 5px;
+    color: #666666;
+    font-size: 11px;
+}
+
+.password-help ul {
+    margin: 0 0 0 18px;
+    padding: 0;
+}
+
+.password-help li {
+    margin-bottom: 3px;
+}
+
+/* Account form field errors */
+
+.account-form-group .errorlist {
+    list-style: none;
+    color: #dc3545;
+    font-size: 11px;
+    padding: 0;
+    margin: 4px 0 0 8px;
+}
+
+.account-error {
+    font-size: 11px;
+    padding: 7px;
+    margin-bottom: 12px;
+}
+
+/* Account submit button */
+
+.account-submit {
+    margin-left: 125px;
+    padding: 7px 13px;
+    font-size: 11px;
+    border-radius: 2px;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 768px) {
+
+    .sidebar {
+        width: 150px;
+        min-width: 150px;
+    }
+
+    .sidebar-link {
+        padding: 10px 8px;
+        font-size: 10px;
+    }
+
+    .content-wrapper {
+        padding: 10px;
+    }
+
+    .top-navbar {
+        padding: 0 8px;
+    }
+
+    .welcome-text {
+        font-size: 9px;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+
+    .sidebar {
+        width: 55px;
+        min-width: 55px;
+    }
+
+    .sidebar-link {
+        justify-content: center;
+        padding: 12px 5px;
+    }
+
+    .sidebar-link span {
+        display: none;
+    }
+
+    .sidebar-link i {
+        font-size: 14px;
+    }
+
+    .top-navbar .navbar-brand {
+        font-size: 11px;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .account-page {
+        padding: 0;
+    }
+
+    .account-panel-body {
+        padding: 12px 8px;
+    }
+
+    .account-form-group {
+        display: block;
+    }
+
+    .account-form-group label {
+        display: block;
+        width: 100%;
+        margin-bottom: 5px;
+    }
+
+    .account-form-group input[type="password"] {
+        width: 100%;
+        max-width: 280px;
+    }
+
+    .account-submit {
+        margin-left: 0;
+    }
+
+    .password-help {
+        max-width: 280px;
+    }
+}
+
+/* =================================
+   FINAL ACCOUNT SETTINGS ALIGNMENT
+================================= */
+
+.account-form-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    margin-bottom: 12px;
+}
+
+.account-form-group label {
+    width: 93px;
+    min-width: 93px;
+}
+
+.account-form-group .password-help {
+    flex: 0 0 100%;
+    width: 100%;
+    margin-top: 5px;
+    margin-left: 0;
+}
+
+.account-form-group .password-help ul {
+    margin-left: 18px;
+    padding-left: 0;
+}
+
+.account-submit {
+    margin-left: 0;
+}
+/* Keep account password labels on one line */
+
+.account-form-group label {
+    width: 125px;
+    min-width: 125px;
+    white-space: nowrap;
+}

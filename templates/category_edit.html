@@ -1,0 +1,72 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Edit Category{% endblock %}
+
+{% block page_heading %}Edit Category{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid category-page">
+
+    <div class="category-panel">
+
+        <div class="panel-heading">
+            <i class="fas fa-edit"></i>
+            Edit Category
+        </div>
+
+        <div class="panel-body">
+
+            <form method="post">
+                {% csrf_token %}
+
+                {% if form.errors %}
+                    <div class="alert alert-danger">
+                        Please correct the errors below.
+                        {{ form.errors }}
+                    </div>
+                {% endif %}
+
+                <div class="form-row">
+
+                    <div class="form-group col-md-6">
+                        <label>Parking Area Number</label>
+                        {{ form.parking_area_no }}
+                    </div>
+
+                    <div class="form-group col-md-6">
+                        <label>Vehicle Type</label>
+                        {{ form.vehicle_type }}
+                    </div>
+
+                    <div class="form-group col-md-6">
+                        <label>Vehicle Limit</label>
+                        {{ form.vehicle_limit }}
+                    </div>
+
+                    <div class="form-group col-md-6">
+                        <label>Parking Charge</label>
+                        {{ form.parking_charge }}
+                    </div>
+
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Update
+                </button>
+
+                <a href="{% url 'category_list' %}"
+                   class="btn btn-secondary">
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
